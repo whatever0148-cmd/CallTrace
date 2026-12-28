@@ -1,0 +1,299 @@
+1
+00:00:00,100 --> 00:00:01,757
+One call. Three detections.
+
+2
+00:00:01,757 --> 00:00:03,414
+What would you put
+
+3
+00:00:03,414 --> 00:00:05,071
+in a wildlife report?
+
+4
+00:00:05,231 --> 00:00:06,897
+Look at the signal. There is
+
+5
+00:00:06,897 --> 00:00:08,563
+only one rise in pitch.
+
+6
+00:00:08,723 --> 00:00:10,339
+Three overlapping windows have
+
+7
+00:00:10,339 --> 00:00:11,955
+picked up that same sound.
+
+8
+00:00:12,115 --> 00:00:14,199
+If we counted each hit, we'd
+
+9
+00:00:14,199 --> 00:00:16,283
+report three times as many calls.
+
+10
+00:00:16,443 --> 00:00:18,198
+Call Trace lets students
+
+11
+00:00:18,198 --> 00:00:19,953
+test that mistake for themselves.
+
+12
+00:00:20,113 --> 00:00:22,006
+This four second example is
+
+13
+00:00:22,006 --> 00:00:23,898
+synthetic. We know exactly where
+
+14
+00:00:23,898 --> 00:00:25,791
+each call starts and ends.
+
+15
+00:00:25,951 --> 00:00:27,466
+The classifier trains here
+
+16
+00:00:27,466 --> 00:00:28,980
+in the browser on
+
+17
+00:00:28,980 --> 00:00:30,495
+six hundred generated examples.
+
+18
+00:00:30,655 --> 00:00:32,358
+It learns to separate
+
+19
+00:00:32,358 --> 00:00:34,061
+rising tones from falling tones,
+
+20
+00:00:34,061 --> 00:00:35,764
+steady tones and noise.
+
+21
+00:00:35,924 --> 00:00:37,761
+It checks how long a tone
+
+22
+00:00:37,761 --> 00:00:39,598
+lasts, and how its pitch changes.
+
+23
+00:00:39,758 --> 00:00:41,799
+Logistic regression turns those features into
+
+24
+00:00:41,799 --> 00:00:43,839
+a score for each window.
+
+25
+00:00:43,999 --> 00:00:45,448
+A score of one half or
+
+26
+00:00:45,448 --> 00:00:46,898
+higher counts as a hit.
+
+27
+00:00:47,058 --> 00:00:48,741
+Each window covers eight
+
+28
+00:00:48,741 --> 00:00:50,424
+hundred milliseconds. Let's change
+
+29
+00:00:50,424 --> 00:00:52,107
+how far it moves.
+
+30
+00:00:52,267 --> 00:00:54,126
+With a shorter step, the same
+
+31
+00:00:54,126 --> 00:00:55,986
+call appears in more windows.
+
+32
+00:00:56,146 --> 00:00:58,292
+The signal hasn't changed. Only the
+
+33
+00:00:58,292 --> 00:01:00,438
+way we sampled it has.
+
+34
+00:01:00,598 --> 00:01:02,101
+Now follow the overlapping
+
+35
+00:01:02,101 --> 00:01:03,603
+hits. Joining them
+
+36
+00:01:03,603 --> 00:01:05,105
+gives us one event.
+
+37
+00:01:05,265 --> 00:01:07,429
+The count matches, but the merged
+
+38
+00:01:07,429 --> 00:01:09,593
+interval stretches beyond the actual call.
+
+39
+00:01:09,753 --> 00:01:11,359
+Can we trust that rule when
+
+40
+00:01:11,359 --> 00:01:12,964
+two calls come close together?
+
+41
+00:01:13,124 --> 00:01:14,959
+Here are two separate sweeps. Look
+
+42
+00:01:14,959 --> 00:01:16,794
+at the gap between them.
+
+43
+00:01:16,954 --> 00:01:18,473
+The detection windows bridge
+
+44
+00:01:18,473 --> 00:01:19,992
+that gap. Merging turns
+
+45
+00:01:19,992 --> 00:01:21,511
+two calls into one.
+
+46
+00:01:21,671 --> 00:01:23,202
+Turn off joining where
+
+47
+00:01:23,202 --> 00:01:24,733
+windows just touch. Now
+
+48
+00:01:24,733 --> 00:01:26,265
+we get two events.
+
+49
+00:01:26,425 --> 00:01:28,358
+Turn it back on. Four hits
+
+50
+00:01:28,358 --> 00:01:30,292
+collapse into one event again.
+
+51
+00:01:30,452 --> 00:01:32,366
+That's why Call Trace puts the
+
+52
+00:01:32,366 --> 00:01:34,280
+known intervals beside both counts.
+
+53
+00:01:34,440 --> 00:01:36,354
+Try a quieter signal.
+
+54
+00:01:36,354 --> 00:01:38,267
+The model misses it completely.
+
+55
+00:01:38,427 --> 00:01:40,020
+Compare that with silence.
+
+56
+00:01:40,020 --> 00:01:41,613
+Both show zero
+
+57
+00:01:41,613 --> 00:01:43,206
+hits, for different reasons.
+
+58
+00:01:43,366 --> 00:01:45,466
+Even on separate synthetic test
+
+59
+00:01:45,466 --> 00:01:47,565
+windows, the model makes mistakes.
+
+60
+00:01:47,725 --> 00:01:49,275
+It flags nine negatives
+
+61
+00:01:49,275 --> 00:01:50,825
+and misses eight positives.
+
+62
+00:01:50,985 --> 00:01:53,082
+Those are window errors. They tell
+
+63
+00:01:53,082 --> 00:01:55,179
+us nothing about the number of birds.
+
+64
+00:01:55,339 --> 00:01:57,218
+For a monitoring team, the
+
+65
+00:01:57,218 --> 00:01:59,096
+useful question is whether a count
+
+66
+00:01:59,096 --> 00:02:00,974
+survives a change in settings.
+
+67
+00:02:01,134 --> 00:02:02,685
+Before using this in
+
+68
+00:02:02,685 --> 00:02:04,236
+the field, we'd need recordings
+
+69
+00:02:04,236 --> 00:02:05,786
+with independent call labels.
+
+70
+00:02:05,946 --> 00:02:07,499
+This is a
+
+71
+00:02:07,499 --> 00:02:09,051
+teaching experiment. No field
+
+72
+00:02:09,051 --> 00:02:10,603
+recordings were used.
+
+73
+00:02:10,763 --> 00:02:12,839
+By Muhammad Ahmad. Codex
+
+74
+00:02:12,839 --> 00:02:14,914
+assisted with code and production.
+
+75
+00:02:14,914 --> 00:02:16,990
+Google provided the voice.
