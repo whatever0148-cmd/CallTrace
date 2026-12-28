@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallTrace · Synthetic chirp lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 54 42" width="49" height="39" aria-hidden="true"><path fill="currentColor" d="M1 10Q16 10 26 20Q33 5 52 1Q37 11 34 23L42 22L34 27Q29 36 11 40L20 29L3 33L17 25Q12 16 1 10"/></svg>CallTrace</div>
+<span>Synthetic signal lab</span>
+<a href="#model">Model &amp; evidence <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+</div></header>
+<main class="wrap">
+<section aria-live="polite" class="intro"><h1 id="headline"></h1><p id="lesson"></p></section>
+<div class="tools">
+<div id="scenes" role="group" aria-label="Synthetic example">
+<button data-clip="single">One chirp</button><button data-clip="pair">Close pair</button><button data-clip="weak">Faint chirp</button><button data-clip="silence">Silence</button>
+</div>
+<button id="reset"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 2 6" stroke="currentColor" stroke-width="1.65" fill="none"/></svg>Reset</button>
+</div>
+<section class="scope" aria-label="Signal timeline">
+<div class="row axis"><strong>4 s · 4 kHz</strong><div id="ticks"></div></div>
+<div class="row"><strong>Waveform</strong><div class="track wave"><canvas id="wave" role="img" aria-label="Synthetic samples, minimum and maximum amplitude per column"></canvas></div></div>
+<div class="row raw"><strong><b id="nh"></b>Raw hits</strong><div class="track" id="hits"></div></div>
+<div class="row merged"><strong><b id="ne"></b>Merged events</strong><div class="track" id="events"></div></div>
+<div class="row truth"><strong><b id="nk"></b>Known chirps</strong><div class="track" id="known"></div></div>
+</section>
+<div class="settings">
+<div><label for="stride">Window stride <output id="ms" for="stride"></output></label><input type="range" min="100" max="800" step="50" value="400" id="stride"></div>
+<div class="rule"><label><input id="touch" type="checkbox" checked>Join touching windows</label><small>Overlapping hits always merge.</small></div>
+<div class="summary"><strong id="total"></strong><small>800 ms each · Hit threshold 0.50</small></div>
+</div>
+<section class="evidence" id="model">
+<div>
+<h2>Inside the classifier</h2>
+<p>Each window contains 16 short blocks. A logistic regression model looks for a sustained tone that rises in pitch. It learns from 600 generated windows, including falling sweeps, steady tones and noise.</p>
+<p id="results"></p>
+<details><summary>Show the learned weights</summary><p id="weights"></p><p>The score is the sigmoid of the weighted sum. Scores describe this synthetic task only.</p></details>
+</div>
+<div>
+<h2>Inspect a window</h2>
+<label for="inspect">Time range and result</label>
+<select id="inspect"></select>
+<p id="explain"></p>
+<p id="intervals"></p>
+</div>
+</section>
+</main>
+<footer class="wrap">Synthetic examples only. Known intervals come from the generator. No field validation or individual bird estimates.</footer>
+</body></html>
